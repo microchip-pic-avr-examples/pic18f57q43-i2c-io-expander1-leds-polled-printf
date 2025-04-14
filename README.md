@@ -10,6 +10,8 @@
 
 # Update the title for pic18f57q43-i2c-io-expander1-leds-polled-printf here
 
+This code is an example for an I2C host application using the MCP23008 I/O expander. The example demonstrates how to control LEDs and read button states using the I2C protocol on an AVR microcontroller. The implementation is polled, and the results are visualized using printf statements.
+
 <!-- This is where the introduction to the example goes, including mentioning the peripherals used -->
 
 ## Related Documentation
