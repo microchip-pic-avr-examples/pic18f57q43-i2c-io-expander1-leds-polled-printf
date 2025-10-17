@@ -16,17 +16,16 @@ The [I<sup>2</sup>C Host IO Expander 1 - LEDs Example](https://onlinedocs.microc
 
 ![alt text](images/pic18f57q43-i2c-io-expander1-leds-polled-printf_intro.png)
 
-The example implements a LED chaser, incrementing the binary number on the lower six LEDs every 100 ms. Once the six active LOW LEDs are all on, the pattern changes to toggle all eight LEDs every second.
+The example implements an LED chaser, incrementing the binary number on the lower six LEDs every 100 ms. Once the six active-low LEDs are all on, the pattern changes to toggle all eight LEDs every second.
 
-The polled implementation uses the Delay Driver, displaying the hex and binary value of the I/O expander pins as a printf message over the uart. 
-The polled implementation uses a delay. To handle the change from 100 to 1000 ms, a different delay is simply used. The hex and binary values of the I/O expander pins are displayed as a printf message over the UART.
+The polled implementation uses the Delay driver, displaying the hex and binary value of the I/O expander pins as a printf message over the Universal Asynchronous Receiver and Transmitter (UART).
 
 ## Operation
-When running the application, using the [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer "MPLAB® Data Visualizer"), you should see something similar to the following: 
+When running the application using the [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer "MPLAB® Data Visualizer"), you should see something similar to the following: 
 ![alt text](images/pic18f57q43-i2c-io-expander1-leds-polled-printf.png)
 
 ## Setup
-The following outlines the complete MCC Melody configuration, including all the selected tasks that have been implemented in this example, as seen in the MPLAB Code Configurator (MCC) Melody Builder.
+The image below outlines the complete MPLAB Code Configurator (MCC) Melody configuration, including all the selected tasks implemented in this example, as seen in the MCC Melody Builder.
 ![alt text](images/pic18f57q43-i2c-io-expander1-leds-polled-printf_configuration.png)
 
 
@@ -47,8 +46,8 @@ Example Components are a tight integration of learning material directly into MC
 - [MPLAB® X IDE](https://www.microchip.com/en-us/development-tools-tools-and-software/mplab-x-ide) v6.25 or newer 
 - [MPLAB® XC8](https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers/xc8) v3.00 or newer
 
-- [MPLAB® Code Configurator](https://www.microchip.com/en-us/tools-resources/configure/mplab-code-configurator) (MCC) Plug-in Version v5.6.2 or newer (*Tools>Plugins>Installed*, search: "MCC")
-- [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer) Plug-in Version v1.4.1926 or newer (*Tools>Plugins>Installed*, search: "Data Visualizer")
+- [MPLAB® Code Configurator](https://www.microchip.com/en-us/tools-resources/configure/mplab-code-configurator) (MCC) Plug-in v5.6.2 or newer (*Tools>Plugins>Installed*, search: "MCC")
+- [MPLAB® Data Visualizer](https://www.microchip.com/en-us/tools-resources/debug/mplab-data-visualizer) Plug-in v1.4.1926 or newer (*Tools>Plugins>Installed*, search: "Data Visualizer")
 - MCC Melody I2C_Host Example Component for the Curiosity Nano Explorer v1.0.0 or newer
 - MCC Core v5.8.2 or newer 
 - Single Page Application (SPA) Host v1.0.0 or newer
