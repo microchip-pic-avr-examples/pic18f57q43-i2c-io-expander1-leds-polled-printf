@@ -25,15 +25,14 @@
  * 
  * @ingroup i2c_host example
  * 
- * @version I2C_HOST EXAMPLE Example Version 1.0.0
+ * @version I2C_HOST EXAMPLE Example Version 1.0.1
  *
  * @brief Generated file for
  *        Example:           2. I2C IO Expander 1 - LEDs 
  *        Implementation:    Polled 
  *        Visualization:     Printf   
- *        MCU Device family: PIC18F/18F
+ *        MCU Device family: PIC18
 */
-
 #include "mcc_generated_files/system/system.h"
 
 // Note:  MCP23008 - 8-Bit I2C I/O Expander with I2C (& SPI) Serial Interface(s) 
@@ -51,9 +50,9 @@
 #define I2C_ERROR_NONE              0
 
 extern void DELAY_milliseconds(uint16_t milliseconds);
-uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data);
-void to_binary(uint8_t num, char *str); 
-uint16_t led_row_counter(void);
+static uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data);
+static void to_binary(uint8_t num, char *str); 
+static uint16_t led_row_counter(void);
 
 static i2c_host_error_t errorState = I2C_ERROR_NONE;
 static uint8_t *data;
@@ -61,7 +60,7 @@ static uint8_t *data_length;
 static uint8_t pins = 0; 
 static char binaryStr[9]; // 8 bits + null terminator
 
-uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data)
+static uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data)
 {
     size_t txLength = 2;
     uint8_t txBuffer[2] = {0};
@@ -72,6 +71,10 @@ uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data)
     if(I2C_Host.Write(MCP23008_1_I2C_ADDRESS, txBuffer, txLength))
     {   
         uint8_t waitCounter = 100;
+        while(!I2C_Host.IsBusy())
+        {
+            //Wait here until I2C bus can start transmitting
+        }
         while (I2C_Host.IsBusy() && (waitCounter > 0U)) 
         {
             I2C_Host.Tasks();
@@ -83,7 +86,7 @@ uint8_t MCP23008_Write(uint8_t address, uint8_t reg, uint8_t data)
     return errorState;
 }
 
-void to_binary(uint8_t num, char *str) 
+static void to_binary(uint8_t num, char *str) 
 {
     for (uint8_t i = 0U; i < 8U; i++) {
         str[7U - i] = ((num & (uint8_t)(1U << (7U - i))) != 0U) ? '1' : '0';
@@ -91,7 +94,7 @@ void to_binary(uint8_t num, char *str)
     str[8] = '\0'; // Null-terminate the string
 }
 
-uint16_t led_row_counter(void)
+static uint16_t led_row_counter(void)
 {
     for (pins = 0; pins < 64U; pins++)
     {
@@ -114,6 +117,7 @@ int main(void)
     DELAY_milliseconds(200); // Prevent program running when programming
     SYSTEM_Initialize();
     (int) printf("Example: 2. I2C IO Expander 1 - LEDs, Implementation: Polled, Visualization: Printf\r\n");
+    (int) printf("MCU Device family: PIC18 \r\n\r\n");
     (int) printf("Note: LEDs are assumed to be active LOW.\r\n");
     
     errorState = MCP23008_Write(MCP23008_1_I2C_ADDRESS, MCP23008_REG_ADDR_IODIR, PINS_DIGITAL_OUTPUT);

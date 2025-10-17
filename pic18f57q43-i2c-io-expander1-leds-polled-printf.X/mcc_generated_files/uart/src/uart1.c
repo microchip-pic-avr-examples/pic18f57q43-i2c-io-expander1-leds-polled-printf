@@ -7,7 +7,7 @@
  * 
  * @brief This is the generated driver implementation file for the UART1 driver using the Universal Asynchronous Receiver and Transmitter (UART) module.
  *
- * @version UART1 Driver Version 3.0.8
+ * @version UART1 Driver Version 3.0.9
 */
 
 /*
